@@ -1,2 +1,2 @@
-name = "APP_NAME"
-pages_build_output_dir = "dist"
+name = "countdown"
+pages_build_output_dir = "public"

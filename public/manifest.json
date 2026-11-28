@@ -1,21 +1,21 @@
 {
-  "short_name": "APP_NAME",
-  "name": "APP_NAME - Deno Template",
+  "short_name": "Countdown",
+  "name": "Countdown",
   "icons": [
     {
-      "src": "favicon.ico",
+      "src": "/favicon.ico",
       "sizes": "64x64 32x32 24x24 16x16",
       "type": "image/x-icon"
     },
     {
-      "src": "images/apple-touch-icon.png",
-      "sizes": "192x192",
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
       "type": "image/png"
     }
   ],
   "start_url": "/",
   "scope": "/",
-  "display": "fullscreen",
-  "theme_color": "#da934e",
-  "background_color": "#0c5685"
+  "display": "standalone",
+  "theme_color": "#f6c6d8",
+  "background_color": "#f6c6d8"
 }

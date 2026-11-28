@@ -13,8 +13,12 @@ variable "region" {
   default = "us-west-2"
 }
 
+variable "project_name" {
+  default = "countdown"
+}
+
 variable "domain_name" {
-  default = "APP_NAME.kye.dev"
+  default = "countdown.kye.dev"
 }
 
 variable "zone_name" {
