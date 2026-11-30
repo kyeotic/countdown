@@ -1,4 +1,5 @@
-// Edit this file to change what the countdown counts down to.
+// The defaults. Anything saved from the config page (/admin) overrides these field by field;
+// "Reset everything to the defaults" there brings these back.
 window.COUNTDOWN = {
   // When the countdown ends.
   //   '2027-01-01T00:00:00'        -> midnight in the *viewer's* local time zone

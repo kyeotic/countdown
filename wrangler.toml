@@ -1,2 +1,13 @@
 name = "countdown"
 pages_build_output_dir = "public"
+compatibility_date = "2026-11-28"
+
+# Both values come from Terraform: `just infra` fills them in. Neither is a secret.
+[vars]
+ACCESS_TEAM_DOMAIN = "kyeotek.cloudflareaccess.com"
+ACCESS_AUD = "f76a65632ca6fa2b8fa1034a2bb8b84712b3c956c038832eed1ab8f9c93a0c88"
+
+# Saved config and the uploaded background image (functions/).
+[[kv_namespaces]]
+binding = "CONFIG"
+id = "9526f8de314c4b0ca93c0d8f0820e3e5"
