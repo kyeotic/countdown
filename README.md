@@ -18,7 +18,22 @@ sends you to the Kyetek Auth0 tenant, and only the emails in `admin_emails`
 
 `public/config.js` holds the defaults. Anything saved from `/admin` overrides them
 field by field, and "Reset everything to the defaults" on that page brings them
-back. Changing `config.js` needs a `just deploy`. Its fields:
+back. Changing `config.js` needs a `just deploy`.
+
+A deploy never touches what you saved in `/admin`: it lives in KV, not in the
+repo. Since `/admin` saves every field, edits to `config.js` don't show while a
+saved config exists. They only show for fields the saved config doesn't have, or
+after a reset.
+
+The saved config carries a `version` (`CONFIG_VERSION` in `lib/config.js`). To
+add, rename or drop a field: bump `CONFIG_VERSION`, add a migration from the old
+version to `MIGRATIONS` (e.g. fill in the new field), and update
+`validateConfig` and the `/admin` form. After the deploy, the old saved config is
+upgraded every time it's read, so it keeps working, and the next save stores the
+new version. A saved config from a newer version than the deployed code (after a
+rollback) is ignored, and the page shows the defaults until you save again.
+
+The fields in `config.js`:
 
 - `target`: when the countdown ends. Leave off the UTC offset
   (`'2027-01-01T00:00:00'`) to mean that time in each viewer's own time zone, or

@@ -355,13 +355,16 @@
       const form = $('form')
       let background = defaults.background
       let saved = null
+      let version // the config version this page loaded; sent back on save
 
       fillZones()
       load()
 
       async function load() {
         try {
-          const { config, email } = await api('GET', '/admin/api/config')
+          const response = await api('GET', '/admin/api/config')
+          const { config, email } = response
+          version = response.version
           saved = config
           $('who').textContent = `Signed in as ${email}`
           show({ ...defaults, ...config })
@@ -393,6 +396,7 @@
         event.preventDefault()
         const zone = $('zone').value
         const config = {
+          version,
           target: joinTarget($('when').value, zone),
           timeZone: zone || null,
           phrase: $('phrase').value,

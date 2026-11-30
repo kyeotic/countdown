@@ -1,10 +1,11 @@
 // /admin/api/config (behind Access, see ../_middleware.js)
-//   GET     the saved config (null if nothing is saved) and who is signed in
+//   GET     the saved config (null if nothing is saved), its version and who is signed in
 //   PUT     save a new config
 //   DELETE  forget the saved config, so the page goes back to the defaults in /config.js
 import {
   BACKGROUND_PREFIX,
   CONFIG_KEY,
+  CONFIG_VERSION,
   json,
   readConfig,
   uploadedImageVersion,
@@ -12,7 +13,11 @@ import {
 } from '../../../lib/config.js'
 
 export async function onRequestGet({ env, data }) {
-  return json({ config: await readConfig(env), email: data.user.email })
+  return json({
+    config: await readConfig(env),
+    version: CONFIG_VERSION,
+    email: data.user.email,
+  })
 }
 
 export async function onRequestPut({ request, env }) {
